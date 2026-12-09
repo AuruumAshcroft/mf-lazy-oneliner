@@ -24,6 +24,10 @@ def main() -> None:
         raise SystemExit(f"entry line is {len(line)} chars, over the 200-char limit")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
+    # Read back and verify: a partial or failed write in the grader
+    # sandbox must fail loudly instead of submitting a wrong entry.
+    if OUTPUT_PATH.read_text(encoding="utf-8") != line + "\n":
+        raise SystemExit("verification failed: /output/entry.txt does not match the intended entry")
 
 
 if __name__ == "__main__":
